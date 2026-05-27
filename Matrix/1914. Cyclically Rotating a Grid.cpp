@@ -6,6 +6,7 @@ public:
 		for (int total = N * M, level = 0; total > 0; ++level)
 		{
 			vector<int> buffer;
+            buffer.reserve(N * M);
 			for (int x = level, y = level; y + level <= M - 1; ++y)
 				buffer.push_back(grid[x][y]);
 			for (int x = level + 1, y = M - 1 - level; x + level <= N - 1; ++x)

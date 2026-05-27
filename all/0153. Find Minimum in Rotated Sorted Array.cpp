@@ -5,7 +5,7 @@ public:
         int A = 0, B = N - 1;
         if (nums[A] < nums[B])
             return nums[A];
-        while(B - A > 1)
+        while(A + 1 < B)
         {
             int X = (A + B) / 2;
             if (nums[A] > nums[X])
