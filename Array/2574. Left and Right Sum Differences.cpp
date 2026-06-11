@@ -1,6 +1,6 @@
 class Solution {
 public:
-    vector<int> leftRigthDifference(vector<int>& nums) {
+    vector<int> leftRightDifference(vector<int>& nums) {
         int N = nums.size();
         vector<int> result(N);
         vector<int> A(N + 2);

@@ -34,12 +34,12 @@ public:
         }
         vector<int> depth(N + 1);
         depth[0] = -1;
-        function<void(int, int)> dfs = [&](int V, int P) -> void
+        auto dfs = [&](this const auto& self, int V, int P) -> void
             {
                 depth[V] = depth[P] + 1;
                 for (int U : connectivity[V])
                     if (U != P)
-                        dfs(U, V);
+                        self(U, V);
             };
         dfs(1, 0);
         int x = *max_element(depth.begin(), depth.end());
