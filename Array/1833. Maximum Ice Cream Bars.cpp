@@ -2,8 +2,10 @@ class Solution {
 public:
 	int maxIceCream(vector<int>& costs, int coins) {
 		sort(costs.begin(), costs.end());
+        int const N = costs.size();
 		vector<long long> A;
-		for (int i = 0; i < costs.size(); ++i)
+        A.reserve(N);
+		for (int i = 0; i < N; ++i)
 		{
 			if (!A.empty())
 				A.push_back(A.back() + costs[i]);
