@@ -9,6 +9,7 @@ public:
 			if (M.find(a) == M.end())
 				M[a] = ++rank;
 		vector<int> result;
+        result.reserve(M.size());
 		for (int a : arr)
 			result.push_back(M[a]);
 		return result;
