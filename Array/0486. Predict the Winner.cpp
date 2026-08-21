@@ -1,6 +1,6 @@
 class Solution {
 public:
-    bool PredictTheWinner(vector<int>& nums) {
+    bool predictTheWinner(vector<int>& nums) {
         int N = nums.size();
         vector<vector<int>> F(N + 2, vector<int>(N + 2));
         for (int length = 1; length <= N; ++length)

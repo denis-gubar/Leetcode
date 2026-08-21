@@ -2,7 +2,7 @@ class Solution {
 public:
 	string findSmallestRegion(vector<vector<string>>& regions, string region1, string region2) {
 		int k = 0;
-		map<string, int> R;
+		unordered_map<string, int> R;
 		for (vector<string> const& region: regions)
 			for(string const& r: region)
 				if (R.find(r) == R.end())
