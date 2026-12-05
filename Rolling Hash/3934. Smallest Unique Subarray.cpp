@@ -21,28 +21,6 @@ public:
 		vector<int> power;
 		vector<int> data;
 	};
-	struct Trie
-	{
-		unordered_map<int, Trie*> children;
-		int index;
-		pair<bool, int> add(vector<int> const& nums, int start, int length)
-		{
-			pair<bool, int> result{ false, start };
-			Trie* node = this;
-			for (int pos = start, k = 0; k < length; ++pos, ++k)
-			{
-				int const& c = nums[pos];
-				if (node->children.find(c) == node->children.end())
-					node->children[c] = new Trie(), result.first = true;
-				node = node->children[c];
-			}
-			if (!result.first)
-				result.second = node->index, node->index = -1;
-			else
-				node->index = start;
-			return result;
-		}
-	};
 	int smallestUniqueSubarray(vector<int>& nums) {
         int const N = nums.size();
 		HashString<100'003, 1'000'000'007> H1(nums);

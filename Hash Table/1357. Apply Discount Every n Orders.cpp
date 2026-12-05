@@ -18,7 +18,7 @@ public:
 		result = result - (d * result) / 100.0;
 		return result;
 	}
-	map<int, int> M;
+	unordered_map<int, int> M;
 	int n, x, discount;
 };
 

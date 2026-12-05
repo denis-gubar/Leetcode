@@ -13,33 +13,27 @@ public:
             ++A[items[i][0]];
             minPrice = min(minPrice, items[i][1]);
         }
-        for (int x = 1; x <= MAX_N; ++x)
+        for (int x = 1; x <= N; ++x)
             if (A[x])
-                for (int y = x; y <= MAX_N; y += x)
+                for (int y = x; y <= N; y += x)
                     W[x] += A[y];
         vector<pair<int, int>> P;
         P.reserve(N);
         for (int i = 0; i < N; ++i)
-            if (items[i][1] <= budget && W[items[i][0]] > 1)
+            if (items[i][1] < 2 * minPrice && W[items[i][0]] > 1)
                 P.emplace_back(items[i][1], W[items[i][0]]);
-        int const M = P.size();
         sort(P.begin(), P.end());
         int result = budget / minPrice;
         int current = 0;
         for (auto [price, count] : P)
         {
-            for (int k = 1; k < count; ++k)
-            {
-                if (price > budget)
-                    break;
-                current += 2;
-                budget -= price;
-                result = max(result, current + budget / minPrice);
-            }
             if (price > budget)
                 break;
+            int copies = min(count - 1, budget / price);
+            current += 2 * copies;
+            budget -= copies * price;
         }
+        result = max(result, current + budget / minPrice);
         return result;
     }
 };
-
