@@ -22,7 +22,7 @@ public:
             result = max(result, y - x + 1 + (x > 0 || y < N - 1));
             if (y > 0 && y < N - 1 && nums[y - 1] <= nums[y + 1])
                 result = max(result, A[i + 1].second - x + 1);
-            if (y > 0 && y < N - 2 && nums[y] <= nums[y + 2])
+            if (y < N - 2 && nums[y] <= nums[y + 2])
                 result = max(result, A[i + 1].second - x + 1);
         }
         return result;
